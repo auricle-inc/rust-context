@@ -1,0 +1,21 @@
+[build]
+# Enable thin LTO for faster compile times during development
+# Full LTO is enabled in release profile
+
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+ar = "x86_64-w64-mingw32-ar"
+
+[target.x86_64-unknown-linux-gnu]
+linker = "gcc"
+
+[target.wasm32-unknown-unknown]
+# WASM-specific configuration
+runner = "wasm-bindgen-test-runner"
+
+[alias]
+# Build aliases for different platforms
+build-windows = "build --release --target x86_64-pc-windows-gnu"
+build-linux = "build --release --target x86_64-unknown-linux-gnu"
+build-wasm = "build --release --target wasm32-unknown-unknown --features wasm"
+build-all = "build --release"

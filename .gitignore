@@ -174,3 +174,15 @@ dist
 # Finder (MacOS) folder config
 .DS_Store
 package-lock.json
+
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# Rust build artifacts
+/docs-index/
+
+# Test artifacts
+/tmp/
+/temp/
